@@ -1,4 +1,11 @@
-import type { ArchivedGame, Game, Player } from "../types";
+import type {
+  ArchivedGame,
+  BadmintonState,
+  Game,
+  GameType,
+  Player,
+} from "../types";
+import { normalizeBadmintonGame } from "./badminton";
 import { PLAYER_COLORS, STORAGE_KEYS } from "./constants";
 import { createId } from "./id";
 
@@ -12,6 +19,7 @@ type LegacyPlayer = {
 
 type LegacyGame = {
   id?: string | number;
+  badminton?: BadmintonState;
   namaPermainan?: string;
   name?: string;
   pemain?: LegacyPlayer[];
@@ -21,6 +29,7 @@ type LegacyGame = {
   tingkatZoom?: string | number;
   zoom?: string | number;
   isRankingVisible?: boolean;
+  type?: GameType;
 };
 
 type LegacyArchive = {
@@ -66,14 +75,20 @@ function normalizePlayer(player: LegacyPlayer, index: number): Player {
 function normalizeGame(game: LegacyGame, index: number): Game {
   const players = (game.players ?? game.pemain ?? []).map(normalizePlayer);
 
-  return {
+  const normalizedGame: Game = {
     id: String(game.id ?? createId(`game-${index}`)),
     name: game.name ?? game.namaPermainan ?? `Permainan ${index + 1}`,
     players,
     scores: game.scores ?? game.skor ?? [players.map(() => "")],
     zoom: Number(game.zoom ?? game.tingkatZoom ?? 100),
     isRankingVisible: game.isRankingVisible ?? true,
+    type: game.type ?? "cards",
+    badminton: game.badminton,
   };
+
+  return normalizedGame.type === "badminton"
+    ? normalizeBadmintonGame(normalizedGame)
+    : normalizedGame;
 }
 
 function normalizeArchive(archive: LegacyArchive, index: number): ArchivedGame {

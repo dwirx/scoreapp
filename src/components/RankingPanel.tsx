@@ -9,6 +9,7 @@ type RankingPanelProps = {
 
 export function RankingPanel({ game, onToggleRanking }: RankingPanelProps) {
   const ranking = getRanking(game);
+  const leaderTotal = ranking[0]?.total ?? 0;
 
   return (
     <section className="ranking-panel">
@@ -33,19 +34,37 @@ export function RankingPanel({ game, onToggleRanking }: RankingPanelProps) {
 
       {game.isRankingVisible ? (
         <div className="ranking-list">
-          {ranking.map((player, index) => (
-            <div className="ranking-row" key={player.id}>
-              <span className="rank-number">{index + 1}</span>
-              <span className="rank-name" style={{ color: player.color }}>
-                {player.name}
-              </span>
-              <strong
-                className={player.total < 0 ? "score-negative" : undefined}
-              >
-                {formatScore(player.total)}
-              </strong>
-            </div>
-          ))}
+          {ranking.map((player, index) => {
+            const playerIndex = game.players.findIndex(
+              (gamePlayer) => gamePlayer.id === player.id,
+            );
+            const filledScores = game.scores.filter(
+              (round) => round[playerIndex]?.trim() !== "",
+            ).length;
+            const gap = leaderTotal - player.total;
+
+            return (
+              <div className="ranking-row" key={player.id}>
+                <span className="rank-number">{index + 1}</span>
+                <div className="rank-player">
+                  <span className="rank-name" style={{ color: player.color }}>
+                    {player.name}
+                  </span>
+                  <small>
+                    {filledScores}/{game.scores.length} ronde terisi
+                  </small>
+                </div>
+                <div className="ranking-score-block">
+                  <strong
+                    className={player.total < 0 ? "score-negative" : undefined}
+                  >
+                    {formatScore(player.total)}
+                  </strong>
+                  <span>{gap === 0 ? "Pimpinan" : `-${formatScore(gap)}`}</span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       ) : null}
     </section>

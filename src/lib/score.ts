@@ -1,4 +1,5 @@
 import type { Game, Player, RankedPlayer, ScoreCell } from "../types";
+import { getBadmintonMatchWinner, getBadmintonTotals } from "./badminton";
 import { createId } from "./id";
 
 export function createGame(name: string, players: Player[]): Game {
@@ -9,10 +10,15 @@ export function createGame(name: string, players: Player[]): Game {
     scores: Array.from({ length: 3 }, () => players.map(() => "")),
     zoom: 100,
     isRankingVisible: true,
+    type: "cards",
   };
 }
 
 export function calculateTotals(game: Game): number[] {
+  if (game.type === "badminton") {
+    return getBadmintonTotals(game);
+  }
+
   return game.scores.reduce(
     (totals, round) =>
       round.map(
@@ -35,6 +41,14 @@ export function getRanking(game: Game): RankedPlayer[] {
 }
 
 export function getWinner(game: Game): string {
+  if (game.type === "badminton") {
+    const matchWinner = getBadmintonMatchWinner(game);
+
+    if (matchWinner) {
+      return matchWinner.name;
+    }
+  }
+
   const totals = calculateTotals(game);
   const highestScore = Math.max(...totals);
 

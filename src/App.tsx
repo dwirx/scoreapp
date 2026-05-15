@@ -1,9 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppHeader } from "./components/AppHeader";
+import { BadmintonPanel } from "./components/BadmintonPanel";
 import { Dashboard } from "./components/Dashboard";
 import { GamePanel } from "./components/GamePanel";
 import { Tabs } from "./components/Tabs";
 import { VirtualKeypad } from "./components/VirtualKeypad";
+import {
+  appendBadmintonSet,
+  createBadmintonMatch,
+  updateBadmintonPoint,
+} from "./lib/badminton";
 import { PLAYER_COLORS } from "./lib/constants";
 import { createId } from "./lib/id";
 import {
@@ -24,7 +30,13 @@ import {
   saveHistory,
   savePlayers,
 } from "./lib/storage";
-import type { ArchivedGame, Game, Player, ScoreCell } from "./types";
+import type {
+  ArchivedGame,
+  BadmintonSide,
+  Game,
+  Player,
+  ScoreCell,
+} from "./types";
 
 export function App() {
   const [players, setPlayers] = useState<Player[]>(loadPlayers);
@@ -144,6 +156,30 @@ export function App() {
     setActiveTab(game.id);
   }
 
+  function startBadmintonMatch(
+    name: string,
+    leftPlayerId: string,
+    rightPlayerId: string,
+  ): void {
+    const leftPlayer = players.find((player) => player.id === leftPlayerId);
+    const rightPlayer = players.find((player) => player.id === rightPlayerId);
+
+    if (!leftPlayer || !rightPlayer) {
+      alert("Pilih 2 pemain badminton.");
+      return;
+    }
+
+    if (leftPlayer.id === rightPlayer.id) {
+      alert("Pemain kiri dan kanan harus berbeda.");
+      return;
+    }
+
+    const match = createBadmintonMatch(name, [leftPlayer, rightPlayer]);
+    setGames((current) => [...current, match]);
+    setActiveCell(null);
+    setActiveTab(match.id);
+  }
+
   function closeGame(gameId: string): void {
     if (!confirm("Tutup permainan aktif ini tanpa mengarsipkan?")) {
       return;
@@ -172,6 +208,18 @@ export function App() {
           : game,
       ),
     );
+  }
+
+  function changeBadmintonScore(
+    gameId: string,
+    side: BadmintonSide,
+    delta: 1 | -1,
+  ): void {
+    setGames((current) => updateBadmintonPoint(current, gameId, side, delta));
+  }
+
+  function addBadmintonSet(gameId: string): void {
+    setGames((current) => appendBadmintonSet(current, gameId));
   }
 
   function finishGame(gameId: string): void {
@@ -293,13 +341,22 @@ export function App() {
         <div className="content-surface">
           {activeTab === "dashboard" || !activeGame ? (
             <Dashboard
+              activeGames={games}
               history={history}
               players={players}
               onAddPlayer={addPlayer}
+              onCreateBadminton={startBadmintonMatch}
               onCreateGame={startGame}
               onDeletePlayer={deletePlayer}
               onRenamePlayer={renamePlayer}
               onResumeGame={resumeArchivedGame}
+            />
+          ) : activeGame.type === "badminton" ? (
+            <BadmintonPanel
+              game={activeGame}
+              onAddSet={addBadmintonSet}
+              onChangeScore={changeBadmintonScore}
+              onFinishGame={finishGame}
             />
           ) : (
             <GamePanel

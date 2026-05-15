@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp, Play, Trophy } from "lucide-react";
 import { useState } from "react";
 import type { ArchivedGame } from "../types";
+import { getBadmintonSetWins } from "../lib/badminton";
 import { calculateTotals, formatScore, getRanking } from "../lib/score";
 
 type HistoryPanelProps = {
@@ -32,6 +33,10 @@ export function HistoryPanel({ history, onResumeGame }: HistoryPanelProps) {
             const isExpanded = expandedArchiveId === archive.id;
             const totals = calculateTotals(archive.game);
             const filledScores = countFilledScores(archive);
+            const isBadminton = archive.game.type === "badminton";
+            const setWins = isBadminton
+              ? getBadmintonSetWins(archive.game)
+              : null;
 
             return (
               <article className="history-card" key={archive.id}>
@@ -52,12 +57,16 @@ export function HistoryPanel({ history, onResumeGame }: HistoryPanelProps) {
                     <strong>{archive.game.players.length}</strong>
                   </div>
                   <div>
-                    <span>Ronde</span>
+                    <span>{isBadminton ? "Game" : "Ronde"}</span>
                     <strong>{archive.game.scores.length}</strong>
                   </div>
                   <div>
-                    <span>Skor terisi</span>
-                    <strong>{filledScores}</strong>
+                    <span>{isBadminton ? "Set menang" : "Skor terisi"}</span>
+                    <strong>
+                      {setWins
+                        ? `${setWins.left}-${setWins.right}`
+                        : filledScores}
+                    </strong>
                   </div>
                 </div>
 
@@ -85,7 +94,7 @@ export function HistoryPanel({ history, onResumeGame }: HistoryPanelProps) {
                       <table className="history-score-table">
                         <thead>
                           <tr>
-                            <th>Ronde</th>
+                            <th>{isBadminton ? "Game" : "Ronde"}</th>
                             {archive.game.players.map((player, index) => (
                               <th key={player.id}>
                                 <span style={{ color: player.color }}>

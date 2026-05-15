@@ -4,6 +4,21 @@ export type Player = {
   color: string;
 };
 
+export type GameType = "badminton" | "cards";
+
+export type BadmintonSide = "left" | "right";
+
+export type BadmintonSet = {
+  left: number;
+  right: number;
+};
+
+export type BadmintonState = {
+  bestOf: 3;
+  servingSide: BadmintonSide;
+  sets: BadmintonSet[];
+};
+
 export type Game = {
   id: string;
   name: string;
@@ -11,6 +26,8 @@ export type Game = {
   scores: string[][];
   zoom: number;
   isRankingVisible: boolean;
+  type?: GameType;
+  badminton?: BadmintonState;
 };
 
 export type ArchivedGame = {
