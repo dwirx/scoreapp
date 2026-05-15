@@ -1,74 +1,204 @@
-# Bun Template: High-Performance Tooling
+# Score App
 
-Template Bun yang dioptimalkan untuk kecepatan pengembangan maksimal menggunakan ekosistem **Oxc** (`oxlint`, `oxfmt`) dan **tsgo**.
+Score App adalah aplikasi web untuk mencatat skor permainan meja atau permainan ronde bersama beberapa pemain. Aplikasi ini dibuat dengan React, Vite, TypeScript, Bun, dan tooling Oxc agar ringan untuk dipakai harian sekaligus cepat divalidasi saat pengembangan.
 
-## 🚀 Fitur Utama
+## Fitur
 
-- **Runtime:** [Bun](https://bun.sh) - Cepat, all-in-one JavaScript runtime & package manager.
-- **Linter Ultra Cepat:** Menggunakan `oxlint` (10-100x lebih cepat dari ESLint).
-- **Formatter Kilat:** Menggunakan `oxfmt` (Alternatif Prettier yang sangat cepat).
-- **Type-checker Instan:** Menggunakan `tsgo` untuk diagnosa TypeScript tanpa menunggu lama.
-- **Struktur Rapi:** Kode sumber berada di dalam folder `src/`.
-- **Integrasi VS Code:** Konfigurasi otomatis untuk format dan perbaikan lint saat simpan (Save).
+- Manajemen pemain dengan nama dan warna pemain.
+- Validasi nama pemain agar tidak kosong dan tidak duplikat.
+- Membuat permainan baru dengan minimal 2 pemain.
+- Mendukung beberapa permainan aktif dalam tab terpisah.
+- Tabel skor per ronde dengan total skor otomatis.
+- Keypad virtual untuk input angka, angka negatif, desimal, hapus, maju, dan mundur antar sel.
+- Penambahan ronde manual atau otomatis ketika input mencapai sel terakhir.
+- Ranking live berdasarkan total skor tertinggi.
+- Panel pemimpin sementara pada permainan aktif.
+- Pengaturan skala tabel skor dari 70% sampai 160%.
+- Tombol untuk menampilkan atau menyembunyikan ranking.
+- Arsip permainan selesai lengkap dengan waktu selesai dan pemenang.
+- Resume permainan dari arsip sebagai permainan lanjutan.
+- Data disimpan di `localStorage`, sehingga pemain, permainan aktif, riwayat, dan tab terakhir tetap tersedia setelah browser dibuka ulang.
+- Kompatibel dengan sebagian data lama melalui normalisasi key Indonesia dan Inggris di layer storage.
 
-## 🛠 Cara Penggunaan
+## Stack
 
-### 1. Instalasi Dependensi
+- Runtime dan package manager: Bun
+- Frontend: React 19
+- Build tool: Vite
+- Bahasa: TypeScript
+- Icon: lucide-react
+- Type checker: tsgo
+- Linter: oxlint
+- Formatter: oxfmt
+- Test runner: bun test
 
-Gunakan Bun untuk menginstal semua package yang dibutuhkan:
+## Persyaratan
+
+Pastikan Bun sudah terpasang.
+
+```bash
+bun --version
+```
+
+Jika belum tersedia, instal Bun dari dokumentasi resmi Bun.
+
+## Instalasi
 
 ```bash
 bun install
 ```
 
-### 2. Menjalankan Proyek
+## Menjalankan Aplikasi
 
-Untuk menjalankan file utama (`src/index.ts`):
-
-```bash
-bun run src/index.ts
-```
-
-Untuk mode pengembangan dengan _hot reload_:
+Jalankan server development:
 
 ```bash
-bun --hot src/index.ts
+bun run dev
 ```
 
-### 3. Quality Control (Pemeriksaan Kode)
+Secara default Vite akan berjalan di host `127.0.0.1`. Buka URL yang ditampilkan di terminal, biasanya:
 
-Template ini memiliki sistem pemeriksaan kualitas yang sudah diatur di `package.json`:
-
-- **Cek Semua:** Jalankan pemeriksaan tipe, lint, dan format sekaligus.
-  ```bash
-  bun run check
-  ```
-
-````
-- **Perbaikan Otomatis:** Perbaiki masalah lint dan format secara otomatis.
-  ```bash
-  bun run fix
-````
-
-- **Cek Cepat:** Hanya lint dan format (tanpa type-check) untuk iterasi cepat.
-  ```bash
-  bun run check:fast
-  ```
-
+```text
+http://127.0.0.1:5173
 ```
 
-## 📂 Struktur Direktori
+## Build Produksi
 
-- `src/`: Folder utama untuk kode sumber TypeScript.
-- `.vscode/`: Konfigurasi editor untuk integrasi tooling otomatis.
-- `.oxlintrc.json`: Pengaturan aturan linter.
-- `.oxfmtrc.jsonc`: Pengaturan pemformatan kode.
-- `SKILL.md`: Panduan teknis penggunaan stack tooling ini.
-- `AGENTS.md`: Instruksi khusus untuk asisten AI (LLM).
+Buat build produksi:
 
-## 📝 Konvensi Pengembangan
+```bash
+bun run build
+```
 
-1. **Gunakan Primitif Bun:** Lebih disukai menggunakan API bawaan Bun (`Bun.file`, `Bun.serve`) daripada modul Node.js.
-2. **Type Safety:** Hindari penggunaan `any`. Linter akan memberikan peringatan jika ditemukan.
-3. **Format Otomatis:** Pastikan editor Anda menggunakan pengaturan yang ada di `.vscode/settings.json` agar kode selalu rapi secara konsisten.
+Hasil build akan dibuat di folder `dist/`.
+
+Untuk melihat hasil build secara lokal:
+
+```bash
+bun run preview
+```
+
+## Testing dan Quality Gate
+
+Project ini memakai kebijakan zero warnings. Semua warning dan error dari lint, format, dan type-check harus diselesaikan sebelum task dianggap selesai.
+
+Cek cepat saat iterasi:
+
+```bash
+bun run check:fast
+```
+
+Cek penuh sebelum commit atau push:
+
+```bash
+bun run check
+```
+
+Perbaikan otomatis lint dan format:
+
+```bash
+bun run fix
+```
+
+Menjalankan test:
+
+```bash
+bun test
+```
+
+Perintah detail yang tersedia:
+
+```bash
+bun run typecheck
+bun run lint
+bun run fmt:check
+bun run fmt
+```
+
+## Cara Pakai
+
+1. Buka dashboard.
+2. Tambahkan pemain lewat panel manajemen pemain.
+3. Buat permainan baru dan pilih minimal 2 pemain.
+4. Buka tab permainan aktif.
+5. Klik sel skor untuk membuka keypad virtual.
+6. Masukkan skor per pemain dan per ronde.
+7. Gunakan tombol panah untuk berpindah antar sel.
+8. Tambahkan ronde jika diperlukan.
+9. Pantau ranking dan pemimpin sementara.
+10. Klik `Selesaikan` untuk mengarsipkan permainan.
+
+## Perhitungan Skor
+
+Setiap nilai skor disimpan sebagai string input dan dihitung dengan `Number.parseFloat`. Nilai kosong atau tanda minus tanpa angka akan dinormalisasi menjadi `0` saat keypad ditutup atau saat berpindah sel.
+
+Ranking dihitung dari total skor setiap pemain di seluruh ronde. Pemain dengan total tertinggi berada di posisi teratas. Jika skor tertinggi seri, nama pemenang digabung saat permainan diarsipkan.
+
+## Persistensi Data
+
+Data aplikasi disimpan di browser menggunakan `localStorage`. Data yang disimpan meliputi:
+
+- daftar pemain;
+- permainan aktif;
+- riwayat permainan selesai;
+- tab terakhir yang aktif.
+
+Karena penyimpanan berada di browser, data tidak otomatis tersinkronisasi antar perangkat atau antar browser.
+
+## Struktur Project
+
+```text
+scoreapp/
+├─ index.html
+├─ package.json
+├─ vite.config.ts
+├─ tsconfig.json
+├─ src/
+│  ├─ main.tsx
+│  ├─ App.tsx
+│  ├─ styles.css
+│  ├─ types.ts
+│  ├─ components/
+│  │  ├─ AppHeader.tsx
+│  │  ├─ Dashboard.tsx
+│  │  ├─ GamePanel.tsx
+│  │  ├─ HistoryPanel.tsx
+│  │  ├─ NewGameForm.tsx
+│  │  ├─ PlayerManager.tsx
+│  │  ├─ RankingPanel.tsx
+│  │  ├─ ScoreTable.tsx
+│  │  ├─ Tabs.tsx
+│  │  └─ VirtualKeypad.tsx
+│  └─ lib/
+│     ├─ constants.ts
+│     ├─ id.ts
+│     ├─ score.ts
+│     ├─ score.test.ts
+│     └─ storage.ts
+└─ scripts/
+   └─ bench.sh
+```
+
+## Modul Penting
+
+- `src/App.tsx`: state utama aplikasi, handler pemain, permainan, tab, keypad, dan arsip.
+- `src/components/Dashboard.tsx`: layar dashboard untuk pemain, pembuatan permainan, dan riwayat.
+- `src/components/GamePanel.tsx`: layar permainan aktif berisi ringkasan, tabel skor, ranking, dan aksi permainan.
+- `src/components/VirtualKeypad.tsx`: keypad angka untuk input skor cepat.
+- `src/lib/score.ts`: logika pembuatan permainan, total skor, ranking, pemenang, navigasi sel, update skor, dan penambahan ronde.
+- `src/lib/storage.ts`: baca/tulis `localStorage` dan normalisasi data lama.
+- `src/lib/score.test.ts`: test unit untuk helper skor.
+
+## Git Remote
+
+Repository ini dipush ke:
+
+```text
+git@github.com:dwirx/scoreapp.git
+```
+
+Branch utama:
+
+```text
+main
 ```
