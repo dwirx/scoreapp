@@ -10,13 +10,20 @@ type NewBadmintonFormProps = {
     leftPlayerId: string,
     rightPlayerId: string,
   ) => void;
+  onCreateRealtimeBadminton?: (
+    name: string,
+    leftPlayerId: string,
+    rightPlayerId: string,
+  ) => Promise<void>;
 };
 
 export function NewBadmintonForm({
   players,
   onCreateBadminton,
+  onCreateRealtimeBadminton,
 }: NewBadmintonFormProps) {
   const [matchName, setMatchName] = useState("");
+  const [isCreatingRealtime, setIsCreatingRealtime] = useState(false);
   const [leftPlayerId, setLeftPlayerId] = useState("");
   const [rightPlayerId, setRightPlayerId] = useState("");
 
@@ -37,6 +44,33 @@ export function NewBadmintonForm({
     setMatchName("");
     setLeftPlayerId("");
     setRightPlayerId("");
+  }
+
+  async function handleRealtimeCreate(): Promise<void> {
+    if (!onCreateRealtimeBadminton) {
+      return;
+    }
+
+    if (!leftPlayerId || !rightPlayerId) {
+      alert("Pilih 2 pemain badminton.");
+      return;
+    }
+
+    if (leftPlayerId === rightPlayerId) {
+      alert("Pemain kiri dan kanan harus berbeda.");
+      return;
+    }
+
+    setIsCreatingRealtime(true);
+
+    try {
+      await onCreateRealtimeBadminton(matchName, leftPlayerId, rightPlayerId);
+      setMatchName("");
+      setLeftPlayerId("");
+      setRightPlayerId("");
+    } finally {
+      setIsCreatingRealtime(false);
+    }
   }
 
   return (
@@ -104,14 +138,27 @@ export function NewBadmintonForm({
           </div>
         </div>
 
-        <button
-          className="primary-action"
-          disabled={players.length < 2}
-          type="submit"
-        >
-          <Plus size={18} />
-          Mulai badminton
-        </button>
+        <div className="form-actions">
+          <button
+            className="primary-action"
+            disabled={players.length < 2}
+            type="submit"
+          >
+            <Plus size={18} />
+            Mulai lokal
+          </button>
+          {onCreateRealtimeBadminton ? (
+            <button
+              className="secondary-action"
+              disabled={players.length < 2 || isCreatingRealtime}
+              onClick={handleRealtimeCreate}
+              type="button"
+            >
+              <Plus size={18} />
+              {isCreatingRealtime ? "Membuat..." : "Mulai realtime"}
+            </button>
+          ) : null}
+        </div>
       </form>
     </section>
   );

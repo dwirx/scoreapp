@@ -18,6 +18,12 @@ type DashboardProps = {
     rightPlayerId: string,
   ) => void;
   onCreateGame: (name: string, playerIds: string[]) => void;
+  onCreateRealtimeBadminton: (
+    name: string,
+    leftPlayerId: string,
+    rightPlayerId: string,
+  ) => Promise<void>;
+  onCreateRealtimeGame: (name: string, playerIds: string[]) => Promise<void>;
   onDeletePlayer: (playerId: string) => void;
   onRenamePlayer: (playerId: string, name: string) => void;
   onResumeGame: (archiveId: string) => void;
@@ -32,6 +38,8 @@ export function Dashboard({
   onAddPlayer,
   onCreateBadminton,
   onCreateGame,
+  onCreateRealtimeBadminton,
+  onCreateRealtimeGame,
   onDeletePlayer,
   onRenamePlayer,
   onResumeGame,
@@ -123,9 +131,14 @@ export function Dashboard({
           <NewBadmintonForm
             players={players}
             onCreateBadminton={onCreateBadminton}
+            onCreateRealtimeBadminton={onCreateRealtimeBadminton}
           />
         ) : (
-          <NewGameForm players={players} onCreateGame={onCreateGame} />
+          <NewGameForm
+            players={players}
+            onCreateGame={onCreateGame}
+            onCreateRealtimeGame={onCreateRealtimeGame}
+          />
         )}
 
         <OverallRankingPanel

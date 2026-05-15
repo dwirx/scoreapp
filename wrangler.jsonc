@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "scoreapp-realtime",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-05-15",
+  "vars": {
+    "ADMIN_EMAIL": "bangundwir@gmail.com",
+    "ADMIN_PASSWORD_HASH": "2fd9838dac18d636501c40d4b252844aa328ade4d9367a407508b778399c0d61",
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/ws/*"],
+  },
+  "routes": [
+    {
+      "pattern": "score.4han.my.id",
+      "custom_domain": true,
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOMS",
+        "class_name": "ScoreRoom",
+      },
+      {
+        "name": "INDEX",
+        "class_name": "RoomIndex",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ScoreRoom"],
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["RoomIndex"],
+    },
+  ],
+  "observability": {
+    "enabled": true,
+  },
+}

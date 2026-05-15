@@ -396,6 +396,12 @@ h3 {
   gap: 16px;
 }
 
+.form-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .panel,
 .ranking-panel {
   min-width: 0;
@@ -1108,6 +1114,211 @@ select.field {
   gap: 16px;
 }
 
+.realtime-room {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  border-radius: 14px;
+  padding: 18px;
+  background:
+    linear-gradient(135deg, rgba(45, 212, 191, 0.1), transparent 46%),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-hero h2 {
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+}
+
+.admin-shield {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(45, 212, 191, 0.38);
+  border-radius: 14px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.admin-login {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-actions,
+.admin-room-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.admin-summary div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.admin-summary span,
+.admin-room-card span {
+  color: var(--muted);
+}
+
+.admin-summary span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.admin-summary strong {
+  display: block;
+  overflow: hidden;
+  color: #f7fafc;
+  font-size: 1.2rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-room-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-room-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-room-card h3 {
+  overflow: hidden;
+  margin-bottom: 4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-room-card span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-room-meta {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  text-align: right;
+}
+
+.admin-room-meta strong {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.room-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  border-radius: 14px;
+  padding: 12px;
+  background:
+    linear-gradient(135deg, rgba(45, 212, 191, 0.11), transparent 48%),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.room-toolbar-main,
+.room-toolbar-actions {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.room-toolbar-main h2 {
+  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.room-status-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.room-status-pill.live {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.room-status-pill.offline {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.room-version {
+  display: inline-grid;
+  min-height: 34px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 10px;
+  color: var(--muted-strong);
+  font-size: 0.78rem;
+  font-weight: 850;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.room-error {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+  border: 1px solid rgba(240, 93, 110, 0.3);
+  border-radius: 10px;
+  padding: 9px 10px;
+  color: #ffd6dd;
+  background: var(--danger-soft);
+}
+
 .game-command {
   display: flex;
   align-items: flex-end;
@@ -1694,7 +1905,8 @@ input[type="range"] {
   }
 
   .tool-strip,
-  .inline-form {
+  .inline-form,
+  .room-toolbar {
     grid-template-columns: 1fr;
   }
 
@@ -1796,7 +2008,8 @@ input[type="range"] {
   .panel-heading,
   .ranking-heading,
   .history-card-top,
-  .game-command {
+  .game-command,
+  .admin-hero {
     align-items: stretch;
     flex-direction: column;
   }
@@ -1830,6 +2043,16 @@ input[type="range"] {
 
   .game-actions > button {
     width: 100%;
+  }
+
+  .form-actions,
+  .room-toolbar-actions,
+  .admin-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .room-toolbar-actions {
+    display: grid;
   }
 
   .score-table th,
@@ -1899,6 +2122,25 @@ input[type="range"] {
   .quiet-action,
   .icon-action,
   .done-action {
+    width: 100%;
+  }
+
+  .room-toolbar-main {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-room-card {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-room-meta {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .admin-room-actions > a,
+  .admin-room-actions > button {
     width: 100%;
   }
 

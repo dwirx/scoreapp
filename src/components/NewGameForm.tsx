@@ -6,10 +6,16 @@ import type { Player } from "../types";
 type NewGameFormProps = {
   players: Player[];
   onCreateGame: (name: string, playerIds: string[]) => void;
+  onCreateRealtimeGame?: (name: string, playerIds: string[]) => Promise<void>;
 };
 
-export function NewGameForm({ players, onCreateGame }: NewGameFormProps) {
+export function NewGameForm({
+  players,
+  onCreateGame,
+  onCreateRealtimeGame,
+}: NewGameFormProps) {
   const [gameName, setGameName] = useState("");
+  const [isCreatingRealtime, setIsCreatingRealtime] = useState(false);
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
 
   function togglePlayer(playerId: string): void {
@@ -31,6 +37,27 @@ export function NewGameForm({ players, onCreateGame }: NewGameFormProps) {
     onCreateGame(gameName, selectedPlayers);
     setGameName("");
     setSelectedPlayers([]);
+  }
+
+  async function handleRealtimeCreate(): Promise<void> {
+    if (!onCreateRealtimeGame) {
+      return;
+    }
+
+    if (selectedPlayers.length < 2) {
+      alert("Pilih minimal 2 pemain.");
+      return;
+    }
+
+    setIsCreatingRealtime(true);
+
+    try {
+      await onCreateRealtimeGame(gameName, selectedPlayers);
+      setGameName("");
+      setSelectedPlayers([]);
+    } finally {
+      setIsCreatingRealtime(false);
+    }
   }
 
   return (
@@ -85,10 +112,23 @@ export function NewGameForm({ players, onCreateGame }: NewGameFormProps) {
           </div>
         </div>
 
-        <button className="primary-action" type="submit">
-          <Plus size={18} />
-          Buat dan mulai
-        </button>
+        <div className="form-actions">
+          <button className="primary-action" type="submit">
+            <Plus size={18} />
+            Buat lokal
+          </button>
+          {onCreateRealtimeGame ? (
+            <button
+              className="secondary-action"
+              disabled={isCreatingRealtime}
+              onClick={handleRealtimeCreate}
+              type="button"
+            >
+              <Plus size={18} />
+              {isCreatingRealtime ? "Membuat..." : "Buat realtime"}
+            </button>
+          ) : null}
+        </div>
       </form>
     </section>
   );
